@@ -1,0 +1,23 @@
+/* Remove default margin and padding from all elements */
+/* Also set box-sizing to border-box so padding & border are included in the element's total width and height */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Class to apply a dark gray background color */
+.bg-dark {
+    background-color: #75767B; /* muted dark gray */
+}
+
+/* Class to give a top margin of 50px */
+.mt-50 {
+    margin-top: 50px;
+}
+
+/* Style the element with id="canvas" */
+/* Adds a solid black border around the element */
+#canvas {
+    border: 2px solid black;
+}
