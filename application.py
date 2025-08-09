@@ -1,11 +1,12 @@
 # Import the Flask class from the flask module
 #from flask import Flask, render_template, request
 from flask import Flask, render_template, request
+import numpy as np
 
 import pandas as pd
 import pickle
 
-#model = pickle.load(open('LinearRegressionModel.pkl', 'rb'))
+model = pickle.load(open('LinearRegressionModel.pkl', 'rb'))
 
 
 # Create a Flask web application instance
@@ -28,13 +29,16 @@ def index():
 #/predit will run predit function and POST sends data to the server=> submits the form
 @app.route('/predict', methods=['POST'])
 def predict():
-    company = request.form.get('company')
-    car_model = request.form.get('car_model')
+    company = request.form.get('car_company')
+    car_model = request.form.get('car_models')
     year = int(request.form.get('year'))
     fuel_type= request.form.get('fuel_type')
-    kms_driven= int(request.form.get('kilo_driven'))
-    print(company, car_model, year, fuel_type, kms_driven)
-    return " "
+    driven= int(request.form.get('kilo_driven'))
+    #print(company, car_model, year, fuel_type, kms_driven)
+    prediction=model.predict(pd.DataFrame(columns=['name', 'company', 'year', 'kms_driven', 'fuel_type'],
+                              data=np.array([car_model,company,year,driven,fuel_type]).reshape(1, 5)))
+    return str(np.round(prediction[0],2))
+
 
 # This part ensures the Flask app only runs when this file is executed directly
 # It will NOT run if this file is imported into another script

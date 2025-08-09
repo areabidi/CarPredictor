@@ -99,7 +99,7 @@ for i in range(1000):
     scores[np.argmax(scores)]
 pipe.predict(pd.DataFrame(columns=X_test.columns,data=np.array(['Maruti Suzuki Swift','Maruti',2019,100,'Petrol']).reshape(1,5)))
 #The best model is found at a certain random state
-X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.1,random_state=np.argmax(scores))
+X_train,X_test,y_train,y_test=train_test_split(x,y,test_size=0.2,random_state=np.argmax(scores))
 lr=LinearRegression()
 pipe=make_pipeline(column_trans,lr)
 pipe.fit(X_train,y_train)
